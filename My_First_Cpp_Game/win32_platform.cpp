@@ -10,6 +10,8 @@ struct Render_State {
 };
 Render_State render_state;
 
+#include "renderer.cpp"
+
 LRESULT CALLBACK window_callback(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
     LRESULT result = 0;
 
@@ -67,6 +69,8 @@ int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int n
         }
 
         // Simulate
+        clear_screen(0xff5500);
+        draw_rect(50, 50, 200, 500, 0xff0000);
         render_background();
 
         // Render
